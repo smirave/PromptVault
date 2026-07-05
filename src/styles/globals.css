@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+/* Self-hosted fonts (bundled via @fontsource — no network requests at runtime).
+   Only latin/latin-ext subsets are imported to keep the extension package small. */
+@import '@fontsource/fredoka/latin-500.css';
+@import '@fontsource/fredoka/latin-600.css';
+@import '@fontsource/fredoka/latin-700.css';
+@import '@fontsource/fredoka/latin-ext-500.css';
+@import '@fontsource/fredoka/latin-ext-600.css';
+@import '@fontsource/fredoka/latin-ext-700.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-ext-400.css';
+@import '@fontsource/inter/latin-ext-500.css';
+@import '@fontsource/inter/latin-ext-600.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-ext-400.css';
+@import '@fontsource/jetbrains-mono/latin-ext-500.css';
+
+@theme {
+  /* Vault palette — a "library vault" theme: deep violet + warm vault-gold */
+  --color-vault-violet: #372361;
+  --color-vault-violet-light: #4a2f80;
+  --color-vault-indigo: #5b3aa6;
+  --color-vault-indigo-dark: #452c82;
+  --color-vault-indigo-light: #efe9fb;
+  --color-vault-gold: #e8a93a;
+  --color-vault-gold-light: #fbeed2;
+  --color-vault-parchment: #faf8fc;
+  --color-vault-surface: #ffffff;
+  --color-vault-ink: #211934;
+  --color-vault-mist: #8a81a3;
+  --color-vault-mist-light: #ede9f5;
+  --color-vault-mint: #3fb68b;
+  --color-vault-mint-light: #e2f7f0;
+  --color-vault-clay: #d65f5f;
+  --color-vault-clay-light: #fbe8e8;
+  --color-vault-border: #e7e1f4;
+
+  --font-display: 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html,
+body {
+  font-family: var(--font-body);
+  color: var(--color-vault-ink);
+  background: var(--color-vault-parchment);
+}
+
+::selection {
+  background: var(--color-vault-gold-light);
+  color: var(--color-vault-violet);
+}
+
+/* Slim, vault-toned scrollbars used throughout the extension surfaces */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-vault-mist-light) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-vault-mist-light);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-vault-mist);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Respect reduced-motion preferences everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
